@@ -126,6 +126,12 @@
   .abas{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
   .aba{padding:7px 16px;font-size:14px;border-radius:99px}
   .aba.on{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700}
+  /* aba Financeiro (só a dona): o Painel Financeiro aberto dentro do app, ocupando o resto da tela */
+  .finbar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:10px 0 8px;font-size:12.5px;color:var(--muted)}
+  .finbar #fin-st{margin-right:auto}
+  .finbar a{color:var(--gold)}
+  #fin-frame{display:block;width:100%;height:70vh;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+  body.modo-fin .wrap{padding-bottom:0}
   .au-tit{margin-top:14px;font-size:15px;color:#5aa9ff}
   .au-sec{margin:20px 0 0;font-size:16px}
   table.grade{width:100%;table-layout:fixed}
@@ -198,6 +204,8 @@
   .quem{font-size:12px;color:var(--muted);padding:6px 16px 0}
   @media (max-width:760px){
     .wrap{padding:0 12px 60px}
+    .aba{padding:7px 12px;font-size:13.5px} /* as três abas da dona cabem numa linha em 360 px */
+    #fin-frame{width:calc(100% + 24px);margin:0 -12px;border:0;border-top:1px solid var(--line);border-radius:0} /* no celular, de ponta a ponta */
     input,select,textarea,table.grade select{font-size:16px} /* abaixo de 16px, o iPhone dá zoom ao tocar no campo */
     header{gap:10px} header img{width:46px} header h1{font-size:18px}
     .mesnav{width:100%;justify-content:space-between}
@@ -240,8 +248,9 @@
     <nav class="abas" id="abas" hidden aria-label="Seções do painel">
       <button class="aba on" data-a="aba" data-aba="treinos">Treinos</button>
       <button class="aba" data-a="aba" data-aba="aulas">Aulas e professores</button>
+      <button class="aba" data-a="aba" data-aba="fin" id="aba-fin" hidden>Financeiro</button>
     </nav>
-    <div class="barra">
+    <div class="barra" id="barra">
       <div class="mesnav" id="nav-treinos">
         <button id="m-ant" data-a="mes" data-d="-1" aria-label="Mês anterior">‹</button>
         <h2 id="m-nome"></h2>
@@ -274,6 +283,10 @@
     </details>
     </div>
     <div id="sec-aulas" hidden><div id="au-conteudo"></div></div>
+    <div id="sec-fin" hidden>
+      <div class="finbar"><span id="fin-st"></span><button class="mini" data-a="fin-atualiza">Atualizar</button><a id="fin-fora" target="_blank" rel="noopener">Abrir no navegador</a></div>
+      <iframe id="fin-frame" title="Painel Financeiro"></iframe>
+    </div>
   </main>
 </div>
 
@@ -556,11 +569,29 @@ function nomeGradeAu(gk){
   return gk==='g2'?`Grade de ${nomeMesMin(g.inicio2)} em diante`:(g.recInicio===ult?`Grade de ${nomeMesMin(ult)}`:`Grade até ${nomeMesMin(ult)}`);
 }
 function mostraAba(nome){
-  const au=nome==='aulas';
+  if(nome==='fin'&&!(D&&D.finUrl))nome='treinos';
+  const au=nome==='aulas',fin=nome==='fin';
   document.querySelectorAll('.aba').forEach(b=>b.classList.toggle('on',b.dataset.aba===nome));
-  $('sec-treinos').hidden=au;$('nav-treinos').hidden=au;$('sec-aulas').hidden=!au;$('nav-aulas').hidden=!au;
+  $('sec-treinos').hidden=au||fin;$('nav-treinos').hidden=au||fin;$('sec-aulas').hidden=!au;$('nav-aulas').hidden=!au;
+  $('sec-fin').hidden=!fin;$('barra').hidden=fin;document.body.classList.toggle('modo-fin',fin);
   if(au)carregaAulas();
+  if(fin)abreFin();
 }
+// ---------- financeiro (só a dona) ----------
+// O Painel Financeiro do Apps Script, numa moldura; carrega na primeira vez e continua aberto ao trocar de aba.
+// O link vem do servidor só para a dona (D.finUrl); "app=1" faz o painel esconder o "← Início".
+let finAberto=false;
+function abreFin(recarrega){
+  const f=$('fin-frame');
+  if(!finAberto||recarrega){finAberto=true;$('fin-st').textContent='Carregando…';f.src=D.finUrl+'&app=1';}
+  ajustaFin();
+}
+function ajustaFin(){
+  if($('sec-fin').hidden)return;
+  const f=$('fin-frame');f.style.height=Math.max(360,Math.floor(innerHeight-f.getBoundingClientRect().top-(innerWidth>760?16:0)))+'px';
+}
+addEventListener('resize',ajustaFin);
+$('fin-frame').addEventListener('load',()=>{if(finAberto){$('fin-st').textContent='';ajustaFin();}});
 async function carregaAulas(){
   if(!AU)$('au-conteudo').innerHTML='<div class="aviso"><p>Carregando a grade de aulas…</p></div>';
   try{
@@ -670,6 +701,7 @@ document.addEventListener('click',e=>{
   if(a==='c-remove')confirma2(b,'Remover?',()=>coachAcao({action:'coach-remove',id:b.dataset.id}));
   if(a==='sair')sair();
   if(a==='aba')mostraAba(b.dataset.aba);
+  if(a==='fin-atualiza')abreFin(true);
   if(a==='mesau'&&AU){const k=addMes(mesAu,Number(b.dataset.d));if(k>=AU.grade.recInicio){mesAu=k;renderAulas();window.scrollTo(0,0);}}
 });
 // "toggle" não sobe pela página; a captura no documento pega a abertura e o fechamento de cada semana
@@ -708,6 +740,8 @@ function abrePainel(){
   render();renderCoaches();
   const dona=D.eu.papel==='dona';
   $('abas').hidden=false; // todos veem as aulas; só a dona altera
+  $('aba-fin').hidden=!D.finUrl;if(D.finUrl)$('fin-fora').href=D.finUrl; // financeiro: só a dona
+  if(!D.finUrl&&!$('sec-fin').hidden)mostraAba('treinos');
   if(!$('sec-aulas').hidden)carregaAulas();
 }
 function mostraEntrada(msg){
@@ -742,6 +776,7 @@ function sair(){
   $('e-cod').value='';$('coaches').hidden=true;$('doc').hidden=true;$('regras').hidden=true;
   $('semanas').innerHTML='';$('c-lista').innerHTML='';$('eu').textContent=''; // nada fica escondido na página depois de sair
   AU=null;$('au-conteudo').innerHTML='';$('abas').hidden=true;mostraAba('treinos');
+  finAberto=false;$('fin-frame').src='about:blank';$('aba-fin').hidden=true;$('fin-fora').removeAttribute('href');
   mostraEntrada();
 }
 $('entrada').addEventListener('submit',e=>{
