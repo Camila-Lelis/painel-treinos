@@ -133,12 +133,15 @@
   table.grade th:first-child{width:50px}
   table.grade td.hora{font-weight:700;font-variant-numeric:tabular-nums}
   table.grade td.sem{color:#555}
-  /* o nome aparece num rótulo que quebra em duas linhas; a lista invisível por cima recebe o toque */
-  .esc{position:relative;display:flex;align-items:center;justify-content:center;max-width:120px;min-height:36px;margin:0 auto;padding:3px 2px;border:1px solid #3a3a3a;border-radius:6px;background:var(--input);cursor:pointer}
+  /* cada célula: prof 1 em cima e, quando já tem prof 1, prof 2 embaixo; em cada linha, a lista invisível por cima do nome recebe o toque */
+  .esc{display:flex;flex-direction:column;align-items:stretch;justify-content:center;max-width:120px;min-height:36px;margin:0 auto;border:1px solid #3a3a3a;border-radius:6px;background:var(--input);overflow:hidden}
+  .esc .lin{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:34px;padding:2px;cursor:pointer}
+  .esc .lin.l2{min-height:26px;border-top:1px dashed rgba(255,255,255,.22)}
   .esc .v{font-size:12px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
-  .esc.vazio .v{color:var(--muted)}
+  .esc .lin.vazio .v{color:var(--muted)}
+  .esc .l2.vazio .v{font-size:11px}
   .esc select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
-  .esc:focus-within{outline:2px solid var(--gold);outline-offset:1px}
+  .esc .lin:focus-within{outline:2px solid var(--gold);outline-offset:-2px}
   /* cor de cada turma do mesmo horário, só no fundo: mesmas cores e mesma ordem do item 5 do Painel Financeiro */
   .esc.c0,.esc.c1,.esc.c2,.esc.c3,.esc.c4,.esc.c5,.esc.c6{border-color:#4a4a4a}
   .esc.c0{background:rgba(90,169,255,.32)}
@@ -152,11 +155,13 @@
   .rotdia{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
   .aula{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 0}
   .aula .h{font-weight:700;font-variant-numeric:tabular-nums;min-width:46px}
-  .aula select{width:auto;min-width:110px}
+  .aula .profs{display:flex;gap:8px} /* prof 1 e prof 2 quebram de linha juntos */
+  .aula select{width:auto;min-width:96px}
+  .aula select.vazio{color:var(--muted)}
   .aula label{display:flex;align-items:center;gap:6px;font-size:13.5px}
   .aula input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--gold)}
   .aula.feita .h{color:var(--good)}
-  .esc.so{cursor:default}
+  .esc.so .lin{cursor:default}
   .tagav{font-size:11px;padding:0 7px;border:1px solid #5aa9ff;border-radius:99px;color:#5aa9ff;margin-left:-4px}
   .aula .pnome{min-width:110px;font-size:14px}
   .aula .pnome.vazio{color:var(--muted)}
@@ -529,7 +534,11 @@ const DIAS_AU=[['seg','Seg'],['ter','Ter'],['qua','Qua'],['qui','Qui'],['sex','S
 let AU=null,mesAu=mk(new Date());
 const abertasAu=new Set([iso(segundaDe(new Date()))]);
 const nomeMesMin=k=>MESES[+k.split('-')[1]-1];
-const optsProf=sel=>'<option value="">—</option>'+(AU.opcoes||AU.professores).map(p=>`<option${p===sel?' selected':''}>${esc(p)}</option>`).join('');
+// Até dois professores por aula (prof 1 e prof 2), guardados como "Lelis e Kelly", na ordem escolhida.
+const partesProf=s=>String(s||'').split(' e ').filter(Boolean);
+const juntaProf=(a,b)=>[...new Set([a,b].filter(Boolean))].join(' e ');
+const optsProf=(sel,vazio,tira)=>{const l=!sel||AU.professores.includes(sel)?AU.professores:[...AU.professores,sel];
+  return `<option value="">${esc(vazio)}</option>`+l.map(p=>`<option${p===sel?' selected':''}${p===tira?' disabled':''}>${esc(p)}</option>`).join('');};
 const gradeDoMes=k=>k>=AU.grade.inicio2?['g2',AU.grade.g2]:['g1',AU.grade.g1];
 // Turmas do mesmo horário numa linha só. Cor: a escolhida no item 5 do Painel Financeiro; sem escolha, a primeira da paleta
 // que nenhuma outra turma do horário usa, em ordem do primeiro dia (mesma paleta e mesma regra do financeiro, coresHora).
@@ -593,9 +602,10 @@ function renderAulas(){
     horasAu(rows).map(([hora,ts])=>`<tr><td class="hora">${esc(hora)}</td>${usados.map(([d,l])=>{
       const i=ts.findIndex(t=>t[d]!==''),ci=i<0?0:coresHoraAu(ts).get(ts[i]);
       if(i<0)return '<td class="sem">·</td>';
-      const p=(AU.escala[gk]||{})[hora+'|'+d]||'';
-      if(!pode)return `<td><span class="esc so c${ci}${p?'':' vazio'}"><span class="v">${p?esc(p):'—'}</span></span></td>`;
-      return `<td><label class="esc c${ci}${p?'':' vazio'}"><span class="v">${p?esc(p):'—'}</span><select data-esc="${gk}|${esc(hora)}|${d}" aria-label="Professor das ${esc(hora)} de ${l}">${optsProf(p)}</select></label></td>`;
+      const [p1,p2]=partesProf((AU.escala[gk]||{})[hora+'|'+d]),ch=`${gk}|${esc(hora)}|${d}`,qual=`das ${esc(hora)} de ${l}`;
+      if(!pode)return `<td><span class="esc so c${ci}"><span class="lin${p1?'':' vazio'}"><span class="v">${p1?esc(p1):'—'}</span></span>${p2?`<span class="lin l2"><span class="v">${esc(p2)}</span></span>`:''}</span></td>`;
+      return `<td><div class="esc c${ci}"><label class="lin${p1?'':' vazio'}"><span class="v">${p1?esc(p1):'—'}</span><select data-esc="${ch}" aria-label="Prof 1 ${qual}">${optsProf(p1,'— sem professor')}</select></label>`+
+        (p1?`<label class="lin l2${p2?'':' vazio'}"><span class="v">${p2?esc(p2):'+ prof 2'}</span><select data-esc="${ch}" aria-label="Prof 2 ${qual}">${optsProf(p2,'— sem prof 2',p1)}</select></label>`:'')+`</div></td>`;
     }).join('')}</tr>`).join('')+
     `</tbody></table></div>`:'<p class="sub">A grade deste período está vazia.</p>';
   const semanas=new Map();lista.forEach(a=>{const s=iso(segundaDe(dataDe(a.data)));if(!semanas.has(s))semanas.set(s,[]);semanas.get(s).push(a);});
@@ -607,17 +617,18 @@ function renderAulas(){
         ls.map(a=>{const fut=a.data>hoje;
           const av=a.avulsa?'<span class="tagav" title="Aula avulsa do fim de semana">avulsa</span>':'';
           if(!pode)return `<div class="aula${a.ok?' feita':''}"><span class="h">${esc(a.hora)}</span>${av}<span class="pnome${a.prof?'':' vazio'}">${a.prof?esc(a.prof):'—'}</span><span class="st">${a.ok?'✓ Aula dada':fut?'Ainda não aconteceu':'Aguardando confirmação'}</span></div>`;
-          return `<div class="aula${a.ok?' feita':''}"><span class="h">${esc(a.hora)}</span>${av}<select data-aula="${a.key}" aria-label="Quem deu a aula de ${dm(dataDe(a.data))} às ${esc(a.hora)}">${optsProf(a.prof)}</select><label><input type="checkbox" data-ok="${a.key}"${a.ok?' checked':''}${fut||!a.prof?' disabled':''}><span>${fut?'Ainda não aconteceu':a.prof?'Aula dada':'Escolha o professor'}</span></label></div>`;}).join('')+`</div>`).join('')+`</details>`;
+          const [p1,p2]=partesProf(a.prof),qual=`da aula de ${dm(dataDe(a.data))} às ${esc(a.hora)}`;
+          return `<div class="aula${a.ok?' feita':''}"><span class="h">${esc(a.hora)}</span>${av}<span class="profs"><select data-aula="${a.key}"${p1?'':' class="vazio"'} aria-label="Prof 1 ${qual}">${optsProf(p1,'Prof 1')}</select><select data-aula="${a.key}"${p2?'':' class="vazio"'} aria-label="Prof 2 ${qual}"${p1?'':' disabled'}>${optsProf(p2,'Prof 2',p1)}</select></span><label><input type="checkbox" data-ok="${a.key}"${a.ok?' checked':''}${fut||!a.prof?' disabled':''}><span>${fut?'Ainda não aconteceu':a.prof?'Aula dada':'Escolha o professor'}</span></label></div>`;}).join('')+`</div>`).join('')+`</details>`;
   }).join('');
   const tot={},noMes={};
-  // "Lelis e Kelly" conta uma aula para cada uma
+  // aula com prof 1 e prof 2 conta uma aula para cada um
   Object.entries(AU.registro).forEach(([key,r])=>{if(!r.ok||!r.p)return;r.p.split(' e ').forEach(n=>{tot[n]=(tot[n]||0)+1;if(key.startsWith(k+'-'))noMes[n]=(noMes[n]||0)+1;});});
   const nomes=[...new Set([...AU.professores,...Object.keys(tot)])],pend=lista.filter(a=>a.data<=hoje&&!a.ok).length;
-  $('au-conteudo').innerHTML=`<div class="ctitle au-tit">${nomeGradeAu(gk)}</div><p class="sub">${pode?'Escolha o professor de cada aula fixa.':'Quem dá cada aula fixa. Só a dona muda a escala e confirma as aulas.'}</p>${grade}`+
+  $('au-conteudo').innerHTML=`<div class="ctitle au-tit">${nomeGradeAu(gk)}</div><p class="sub">${pode?'Escolha o professor de cada aula fixa: em cima o prof 1; se a aula tiver dois, toque em “+ prof 2”.':'Quem dá cada aula fixa. Só a dona muda a escala e confirma as aulas.'}</p>${grade}`+
     `<h3 class="au-sec">Aulas de ${nm}</h3>`+(semHtml||'<p class="sub">Nenhuma aula neste mês.</p>')+
     `<div class="resumoau"><h3>Aulas dadas</h3><div class="tbl"><table><thead><tr><th>Professor</th><th class="r">Em ${nm}</th><th class="r">Total desde o início</th></tr></thead><tbody>`+
     nomes.map(n=>`<tr><td>${esc(n)}</td><td class="r">${noMes[n]||0}</td><td class="r"><b>${tot[n]||0}</b></td></tr>`).join('')+
-    `</tbody></table></div><p class="sub" style="margin-top:8px">Aula dada pelas duas conta para cada uma. ${pend?`${pend} aula${pend>1?'s':''} de ${nm} até hoje ainda sem confirmação.`:`Todas as aulas de ${nm} até hoje estão confirmadas.`}</p></div>`;
+    `</tbody></table></div><p class="sub" style="margin-top:8px">Aula com dois professores conta uma para cada um. ${pend?`${pend} aula${pend>1?'s':''} de ${nm} até hoje ainda sem confirmação.`:`Todas as aulas de ${nm} até hoje estão confirmadas.`}</p></div>`;
 }
 async function salvaAula(body,el){
   el.disabled=true;status('Salvando…');
@@ -627,13 +638,13 @@ async function salvaAula(body,el){
 document.addEventListener('change',async e=>{
   const el=e.target,ds=el.dataset||{};
   if(ds.esc){
-    const [grade,hora,dia]=ds.esc.split('|');
-    const j=await salvaAula({action:'escala',grade,hora,dia,prof:el.value},el);
+    const [grade,hora,dia]=ds.esc.split('|'),s=el.closest('.esc').querySelectorAll('select');
+    const j=await salvaAula({action:'escala',grade,hora,dia,prof:juntaProf(s[0].value,s[1]&&s[1].value)},el);
     if(j)AU.escala=j.escala;
     renderAulas();
   }else if(ds.aula||ds.ok){
     const key=ds.aula||ds.ok,[data,hora]=key.split('|'),linha=el.closest('.aula');
-    const prof=linha.querySelector('select').value,ok=linha.querySelector('input').checked&&!!prof;
+    const s=linha.querySelectorAll('select'),prof=juntaProf(s[0].value,s[1].value),ok=linha.querySelector('input').checked&&!!prof;
     const j=await salvaAula({action:'aula',data,hora,prof,ok},el);
     if(j){if(j.aula)AU.registro[key]=j.aula;else delete AU.registro[key];}
     renderAulas(); // se não salvou, volta ao que está gravado
