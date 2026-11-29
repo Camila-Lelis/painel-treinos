@@ -157,6 +157,7 @@
   .aula input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--gold)}
   .aula.feita .h{color:var(--good)}
   .esc.so{cursor:default}
+  .tagav{font-size:11px;padding:0 7px;border:1px solid #5aa9ff;border-radius:99px;color:#5aa9ff;margin-left:-4px}
   .aula .pnome{min-width:110px;font-size:14px}
   .aula .pnome.vazio{color:var(--muted)}
   .aula .st{font-size:13.5px;color:var(--muted)}
@@ -577,6 +578,10 @@ function aulasDoMes(k){
       out.push({data,hora:r.hora,key,prof:reg&&reg.p?reg.p:padrao,ok:!!(reg&&reg.ok)});
     });
   }
+  // aulas avulsas do fim de semana, cadastradas por data no item 5 do financeiro (o mesmo dia e horário de uma fixa é a mesma aula)
+  const tem=new Set(out.map(a=>a.key));
+  (AU.grade.av||[]).forEach(v=>{if(v.data.slice(0,7)!==k)return;const key=v.data+'|'+v.hora;if(tem.has(key))return;tem.add(key);
+    const reg=AU.registro[key];out.push({data:v.data,hora:v.hora,key,prof:reg&&reg.p?reg.p:'',ok:!!(reg&&reg.ok),avulsa:true});});
   return out.sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
 }
 function renderAulas(){
@@ -598,10 +603,11 @@ function renderAulas(){
     const feitas=as.filter(a=>a.ok).length,dias=new Map();
     as.forEach(a=>{if(!dias.has(a.data))dias.set(a.data,[]);dias.get(a.data).push(a);});
     return `<details class="semana semau${s===atual?' atual':''}" data-semau="${s}"${abertasAu.has(s)?' open':''}><summary class="top"><span class="car">▶</span><h3>${rotuloSemana(s)}</h3>${s===atual?'<span class="tag">esta semana</span>':''}<span class="prog${feitas===as.length?' cheio':''}">${feitas} de ${as.length} ${as.length===1?'aula confirmada':'aulas confirmadas'}</span></summary>`+
-      [...dias].map(([d,ls])=>`<div class="diaau"><div class="rotdia">${DIAS_AU[(dataDe(d).getDay()+6)%7][1]}, ${dm(dataDe(d))}${d===hoje?' <span class="tag">hoje</span>':''}</div>`+
+      [...dias].map(([d,ls])=>`<div class="diaau"><div class="rotdia">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'][(dataDe(d).getDay()+6)%7]}, ${dm(dataDe(d))}${d===hoje?' <span class="tag">hoje</span>':''}</div>`+
         ls.map(a=>{const fut=a.data>hoje;
-          if(!pode)return `<div class="aula${a.ok?' feita':''}"><span class="h">${esc(a.hora)}</span><span class="pnome${a.prof?'':' vazio'}">${a.prof?esc(a.prof):'—'}</span><span class="st">${a.ok?'✓ Aula dada':fut?'Ainda não aconteceu':'Aguardando confirmação'}</span></div>`;
-          return `<div class="aula${a.ok?' feita':''}"><span class="h">${esc(a.hora)}</span><select data-aula="${a.key}" aria-label="Quem deu a aula de ${dm(dataDe(a.data))} às ${esc(a.hora)}">${optsProf(a.prof)}</select><label><input type="checkbox" data-ok="${a.key}"${a.ok?' checked':''}${fut||!a.prof?' disabled':''}><span>${fut?'Ainda não aconteceu':a.prof?'Aula dada':'Escolha o professor'}</span></label></div>`;}).join('')+`</div>`).join('')+`</details>`;
+          const av=a.avulsa?'<span class="tagav" title="Aula avulsa do fim de semana">avulsa</span>':'';
+          if(!pode)return `<div class="aula${a.ok?' feita':''}"><span class="h">${esc(a.hora)}</span>${av}<span class="pnome${a.prof?'':' vazio'}">${a.prof?esc(a.prof):'—'}</span><span class="st">${a.ok?'✓ Aula dada':fut?'Ainda não aconteceu':'Aguardando confirmação'}</span></div>`;
+          return `<div class="aula${a.ok?' feita':''}"><span class="h">${esc(a.hora)}</span>${av}<select data-aula="${a.key}" aria-label="Quem deu a aula de ${dm(dataDe(a.data))} às ${esc(a.hora)}">${optsProf(a.prof)}</select><label><input type="checkbox" data-ok="${a.key}"${a.ok?' checked':''}${fut||!a.prof?' disabled':''}><span>${fut?'Ainda não aconteceu':a.prof?'Aula dada':'Escolha o professor'}</span></label></div>`;}).join('')+`</div>`).join('')+`</details>`;
   }).join('');
   const tot={},noMes={};
   // "Lelis e Kelly" conta uma aula para cada uma
