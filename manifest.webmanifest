@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Painel de Treinos",
-  "short_name": "Treinos",
-  "description": "Treinos do Box Lanziere Lelis",
+  "name": "Lanzi | Lelis",
+  "short_name": "Lanzi | Lelis",
+  "description": "App do Box Lanziere Lelis: financeiro, treinos, controle de aulas e permissões",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
