@@ -202,6 +202,86 @@
   .resumoau{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
   .resumoau h3{margin:0;font-size:16px}
   .resumoau .r{text-align:right;font-variant-numeric:tabular-nums}
+  /* Alunos: partes em abas, chamada por aula, lista por turma, ranking e hall da fama */
+  .alabas{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .alab{border-radius:99px;padding:6px 13px;font-size:13.5px}
+  .alab[aria-selected=true]{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700}
+  .alnav{display:flex;align-items:center;gap:8px;margin-top:14px}
+  .alnav h3{flex:1;margin:0;font-size:17px;text-align:center}
+  .alnav button{font-size:20px;line-height:1;padding:5px 16px}
+  .alhoje{text-align:center;margin-top:6px}
+  .chbox{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .chtop{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+  .chtop .h{font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+  .chtop .tn{color:var(--muted);font-size:13.5px}
+  .chtop .tagav{margin-left:0}
+  .chtop .cont{margin-left:auto;font-size:13px;color:var(--muted)}
+  .chtop .cont b{color:var(--text);font-size:15px}
+  .plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin-top:10px}
+  .pres{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;text-align:left;padding:8px 10px;border-radius:10px;font-size:14.5px}
+  .pres .ck{flex:none;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border:2px solid #5a5a5a;border-radius:6px;font-size:14px;font-weight:800;color:transparent}
+  .pres.on{border-color:var(--gold);background:var(--gold-soft)}
+  .pres.on .ck{background:var(--gold);border-color:var(--gold);color:#111}
+  .pres .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+  .pres .ex{font-size:11px;color:var(--muted);border:1px solid #4a4a4a;border-radius:99px;padding:0 7px;white-space:nowrap}
+  .addal{margin-top:10px}
+  .sug{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+  .sug button{text-align:left;padding:9px 10px;font-size:14px}
+  .sug small{color:var(--muted)}
+  .sug .nv{border-style:dashed;color:var(--gold)}
+  .altools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .altools input{flex:1 1 180px;width:auto}
+  .filtros{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .filtros button{border-radius:99px;font-size:13px;padding:5px 11px}
+  .filtros button small{color:var(--muted)}
+  .filtros button[aria-pressed=true]{border-color:var(--gold);background:var(--gold-soft);font-weight:600}
+  .alagrupa{margin-top:10px;max-width:420px}
+  .grp{margin-top:16px}
+  .grp h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0 0 2px;font-size:14.5px}
+  .grp h4 small{color:var(--muted);font-weight:400;font-size:12.5px}
+  .alrow{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;margin-top:6px;padding:9px 12px;text-align:left;background:var(--panel);border-radius:10px}
+  .alrow .nm{font-weight:600;font-size:14.5px;overflow-wrap:anywhere}
+  .alrow .inf{font-size:12.5px;color:var(--muted)}
+  .alrow .av{font-size:12.5px;color:var(--gold)}
+  .alsec{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .alsec h3{margin:0 0 2px;font-size:16px}
+  .alsec .sub{margin-top:2px}
+  .alsec .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .alsec .tbl{margin-top:10px}
+  .alsec table{font-size:13px}
+  .rk{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+  .rk:first-of-type{border-top:0}
+  .rk .pos{flex:none;width:42px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+  .rk .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+  .rk .nm small{display:block;color:var(--muted);font-size:12px}
+  .rk .bar{display:block;height:4px;margin-top:4px;background:var(--gold);border-radius:2px}
+  .rk .n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+  .rk .n small{display:block;font-weight:400;font-size:11.5px;color:var(--muted)}
+  .rk.passou{opacity:.55}
+  .rk button.lk{all:unset;display:block;cursor:pointer;flex:1;min-width:0}
+  .rk button.lk:focus-visible{outline:2px solid var(--gold)}
+  .rk .lk .nm{display:block}
+  .podio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;margin-top:12px}
+  .podio div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+  .podio .m{display:block;font-size:26px;line-height:1}
+  .podio b{display:block;margin-top:4px;font-size:13.5px;overflow-wrap:anywhere}
+  .podio span{font-size:12px;color:var(--muted)}
+  .podio .p1{border-color:var(--gold);padding-top:20px;padding-bottom:20px}
+  .podio .vz{visibility:hidden}
+  .festa{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px;padding:12px 14px;border:1px solid var(--gold);background:var(--gold-soft);border-radius:12px}
+  .festa .m{font-size:28px;line-height:1}
+  .festa b{font-size:16px}
+  .festa span{color:var(--muted);font-size:13px}
+  .festa .wa{margin-left:auto}
+  .wa{display:inline-block;color:var(--good);border:1px solid var(--good);border-radius:99px;padding:3px 11px;font-size:13px;white-space:nowrap;text-decoration:none}
+  .nomes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .nomes button{border-radius:99px;font-size:13px;padding:4px 11px}
+  .alform{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .alform .full{grid-column:1 / -1}
+  .alstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+  .alstats span{display:flex;flex-direction:column}
+  .alstats b{font-size:17px;color:var(--gold)}
+  .alstats small{font-size:11.5px;color:var(--muted)}
   #entrada .msg{margin-top:8px}
   dialog{width:min(880px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:0}
   dialog::backdrop{background:rgba(0,0,0,.72)}
@@ -243,6 +323,12 @@
     .cards,.cards.reg{grid-template-columns:minmax(0,1fr)}
     .card.vazio{min-height:0}
     .analise .g{grid-template-columns:repeat(3,auto)}
+    .plist{grid-template-columns:minmax(0,1fr)}
+    .alform{grid-template-columns:minmax(0,1fr)}
+    .alstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .alsec{padding:12px}
+    .alsec table{font-size:12.5px}
+    .alsec th,.alsec td{padding:6px 6px}
   }
 </style>
 </head>
@@ -297,6 +383,11 @@
     <div id="semanas"></div>
     </div>
     <div id="sec-aulas" hidden><div id="au-conteudo"></div></div>
+    <!-- Alunos: cadastro, chamada, aniversários, ranking, hall da fama e acompanhamento -->
+    <div id="sec-alunos" hidden>
+      <nav class="alabas" id="al-abas" role="tablist" aria-label="Partes do card Alunos"></nav>
+      <div id="al-conteudo"></div>
+    </div>
     <!-- Permissões (só a dona): quem usa o app e quais cards cada pessoa vê -->
     <div id="sec-perm" hidden>
       <p class="sub">Cada pessoa entra pelo próprio link e vê, na página inicial, só os cards que você liberar. Mudar ou remover vale na hora; o app da pessoa se atualiza quando ela abrir ou voltar para ele.</p>
@@ -307,6 +398,7 @@
           <label><input type="checkbox" data-ncard="fin"><span>Financeiro</span></label>
           <label><input type="checkbox" data-ncard="treinos" checked><span>Treinos</span></label>
           <label><input type="checkbox" data-ncard="aulas" checked><span>Controle de Aulas</span></label>
+          <label><input type="checkbox" data-ncard="alunos"><span>Alunos</span></label>
         </div>
         <div class="plinha">
           <label class="field">No card Treinos<select id="c-papel"><option value="ver">Só visualizar</option><option value="editar">Pode editar</option></select></label>
@@ -315,7 +407,7 @@
         <div class="msg" id="c-msg"></div>
       </div>
       <div id="c-lista"></div>
-      <p class="sub pnota">Quem tem o card <b>Financeiro</b> vê e pode alterar tudo no painel financeiro, como você. No <b>Controle de Aulas</b>, só você muda a escala e confirma as aulas; as outras pessoas só veem. O card Permissões é só seu.</p>
+      <p class="sub pnota">Quem tem o card <b>Financeiro</b> vê e pode alterar tudo no painel financeiro, como você. No <b>Controle de Aulas</b>, só você muda a escala e confirma as aulas; as outras pessoas só veem. Quem tem o card <b>Alunos</b> faz a chamada e cadastra e altera alunos, e vê o telefone e o aniversário deles; excluir aluno é só seu. O card Permissões é só seu.</p>
       <p class="sub pnota">Para instalar no celular, a pessoa abre o link e usa, no iPhone, o Safari em Compartilhar → Adicionar à Tela de Início; no Android, o Chrome no menu ⋮ → Instalar app. Se o app pedir o código ao abrir, é só colar o link de novo.</p>
     </div>
     <div id="sec-fin" hidden>
@@ -334,6 +426,15 @@
   <div id="ed-analise"></div>
   <div class="quem" id="ed-quem"></div>
   <div class="acts" id="ed-acts"></div>
+</dialog>
+
+<dialog id="al-ed" aria-labelledby="ale-tit">
+  <div class="ed-top">
+    <div><h2 id="ale-tit"></h2><p id="ale-sub"></p></div>
+    <button class="x" data-a="al-fechar" aria-label="Fechar">✕</button>
+  </div>
+  <div class="ed-corpo alform" id="ale-corpo"></div>
+  <div class="acts" id="ale-acts"></div>
 </dialog>
 
 <script>
@@ -556,10 +657,11 @@ const SECOES={
   fin:{t:'Financeiro',d:'Investimento, custos, receita, fluxo de caixa e VPL.'},
   treinos:{t:'Treinos',d:'Treinos da semana e análise da IA.'},
   aulas:{t:'Controle de Aulas',d:'Quem deu cada aula e o resumo por professor.'},
+  alunos:{t:'Alunos',d:'Chamada, cadastro, aniversários, ranking e hall da fama.'},
   perm:{t:'Permissões',d:'Quem usa o app e quais cards cada pessoa vê.'}
 };
-const CARDS_LIB=['fin','treinos','aulas']; // os que a dona libera para outras pessoas; Permissões é só dela
-const meus=()=>['fin','treinos','aulas','perm'].filter(c=>(D.eu.cards||['treinos','aulas']).includes(c)&&(c!=='fin'||D.finUrl)&&(c!=='perm'||D.eu.papel==='dona'));
+const CARDS_LIB=['fin','treinos','aulas','alunos']; // os que a dona libera para outras pessoas; Permissões é só dela
+const meus=()=>['fin','treinos','aulas','alunos','perm'].filter(c=>(D.eu.cards||['treinos','aulas']).includes(c)&&(c!=='fin'||D.finUrl)&&(c!=='perm'||D.eu.papel==='dona'));
 let SEC='',empilhou=false;
 function renderInicio(){
   const cs=meus();
@@ -579,6 +681,7 @@ addEventListener('popstate',e=>{
   empilhou=false;if(!D)return;
   // com um treino aberto, o "voltar" fecha o treino (pedindo para descartar, se houver alteração) e fica na área
   if($('ed').open){try{history.pushState({sec:SEC},'');empilhou=true;}catch(x){}fechar($('ed-x'));return;}
+  if($('al-ed').open){try{history.pushState({sec:SEC},'');empilhou=true;}catch(x){}fechaAluno();return;}
   mostraSec(e.state&&e.state.sec||'');
 });
 function mostraSec(sec,manterRolagem){
@@ -586,7 +689,7 @@ function mostraSec(sec,manterRolagem){
   if(SEC==='fin'&&sec!=='fin'&&!meus().includes('fin'))fechaFin(); // perdeu o card: a moldura sai da página
   SEC=sec;
   $('sec-inicio').hidden=!!sec;
-  ['treinos','aulas','fin','perm'].forEach(c=>{$('sec-'+c).hidden=c!==sec;});
+  ['treinos','aulas','alunos','fin','perm'].forEach(c=>{$('sec-'+c).hidden=c!==sec;});
   $('voltar').hidden=!sec;$('sec-tit').textContent=sec?SECOES[sec].t:'Início';
   $('barra').hidden=sec!=='treinos'&&sec!=='aulas';
   $('nav-treinos').hidden=sec!=='treinos';$('nav-aulas').hidden=sec!=='aulas';
@@ -594,13 +697,14 @@ function mostraSec(sec,manterRolagem){
   document.body.classList.toggle('modo-fin',sec==='fin');
   if(sec==='treinos')render();
   if(sec==='aulas')carregaAulas();
+  if(sec==='alunos')abreAlunos();
   if(sec==='fin')abreFin();
   if(sec==='perm')renderCoaches();
   if(!manterRolagem)window.scrollTo(0,0);
 }
 
 // ---------- permissões (só a dona) ----------
-const NOME_CARD={fin:'Financeiro',treinos:'Treinos',aulas:'Controle de Aulas'};
+const NOME_CARD={fin:'Financeiro',treinos:'Treinos',aulas:'Controle de Aulas',alunos:'Alunos'};
 function renderCoaches(){
   if(D.eu.papel!=='dona')return;
   const opc=p=>`<option value="ver"${p==='ver'?' selected':''}>Só visualizar</option><option value="editar"${p==='editar'?' selected':''}>Pode editar</option>`;
@@ -766,6 +870,457 @@ document.addEventListener('change',async e=>{
   }
 });
 
+// ---------- alunos (card Alunos) ----------
+// Chamada, cadastro, aniversários, ranking, hall da fama e acompanhamento, com os dados de ?action=alunos (planilha particular).
+// Cada presença marcada na chamada é um check-in (um treino). A turma do aluno é guardada por grade: turma1 na grade atual e
+// turma2 na grade após a ampliação, para dar para montar as turmas novas antes de a grade nova começar.
+const SITUACOES=['Ativo','Experimental','Lista de espera','Inativo'];
+const SIT_PLURAL={'Ativo':'Ativos','Experimental':'Experimentais','Lista de espera':'Lista de espera','Inativo':'Inativos','Todos':'Todos'};
+const MARCOS=[10,25,50,100,150,200,300,400,500,750,1000];
+const ABAS_AL=[['chamada','Chamada'],['lista','Alunos'],['aniv','Aniversários'],['rank','Ranking'],['hall','Hall da fama'],['acomp','Acompanhamento']];
+const DIA_LONGO=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const RE_DATA_AL=/^\d{4}-\d{2}-\d{2}$/;
+let AL=null,CH=new Map(),PRES=new Map(),alAba='chamada',alDia=iso(new Date()),alFiltro='Ativo',alBusca='',alAgrupa='atual';
+let alMeses=null,alTurmaRk='',alSumido=14,alMesTurma='',alMesAniv='',ALE=null,alInicial='',alArmado=false;
+const PEND=new Map(); // presenças tocadas e ainda não gravadas, por aula: {add:Set,rem:Set}
+let tPend=null,gravando=false;
+
+const semAcento=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const porNome=(a,b)=>a.nome.localeCompare(b.nome,'pt-BR');
+const juntaE=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' e '+l[l.length-1];
+const diasTurma=t=>juntaE(DIAS_AU.filter(([d])=>t[d]!=='').map(([,l])=>l));
+const nomeTurma=t=>t?t.hora+' · '+diasTurma(t):'Sem turma';
+const vagasDe=t=>{const d=DIAS_AU.find(([k])=>t[k]!=='');return d?Number(t[d[0]])||0:0;};
+const ordemTurmas=l=>[...l].sort((a,b)=>a.hora.localeCompare(b.hora)||primeiroDiaAu(a)-primeiroDiaAu(b));
+const gradeAl=k=>k>=AL.grade.inicio2?'g2':'g1';
+const turmasAl=gk=>(gk==='g2'?AL.grade.g2:AL.grade.g1)||[];
+const campoT=gk=>gk==='g2'?'turma2':'turma1';
+const turmaDe=(a,gk)=>turmasAl(gk).find(t=>t.id&&t.id===a[campoT(gk)])||null;
+const gkHoje=()=>gradeAl(mk(new Date()));
+const temGradeNova=()=>AL.grade.inicio2>mk(new Date())&&turmasAl('g2').length>0; // a grade após a ampliação ainda vai começar
+const alunoPorId=id=>AL.alunos.find(a=>a.id===id);
+const primeiroNome=n=>String(n).trim().split(' ')[0];
+const nomeMesCurto=k=>MESES[+k.slice(5)-1].slice(0,3)+'/'+k.slice(2,4);
+const diasEntre=(a,b)=>Math.round((dataDe(b)-dataDe(a))/864e5);
+const relDia=n=>n<=0?'hoje':n===1?'ontem':'há '+n+' dias';
+const plural=(n,s,p)=>n+' '+(n===1?s:p);
+// Link do WhatsApp com a mensagem pronta; número brasileiro sem o 55 ganha o 55.
+function zap(tel,txt){let d=String(tel||'').replace(/\D/g,'').replace(/^0+/,'');if(d.length<10)return '';if(d.length<=11)d='55'+d;return 'https://wa.me/'+d+'?text='+encodeURIComponent(txt);}
+const linkZap=(a,txt,rot)=>{const u=zap(a.telefone,txt);return u?`<a class="wa" href="${esc(u)}" target="_blank" rel="noopener">${rot}</a>`:'';};
+
+function indexaAl(){
+  CH=new Map();PRES=new Map();
+  AL.chamadas.forEach(c=>{CH.set(c.data+'|'+c.hora,c);c.ids.forEach(id=>{if(!PRES.has(id))PRES.set(id,[]);PRES.get(id).push(c.data);});});
+  PRES.forEach(l=>l.sort());
+}
+const presDe=id=>PRES.get(id)||[];
+const idsAula=key=>CH.has(key)?CH.get(key).ids:[];
+// Semanas seguidas com pelo menos um treino: o recorde e a sequência de agora (vale se treinou nesta semana ou na anterior).
+function sequencias(datas){
+  const sem=[...new Set(datas.map(d=>iso(segundaDe(dataDe(d)))))].sort();
+  let melhor=0,run=0,prev=null;
+  sem.forEach(s=>{run=prev&&diasEntre(prev,s)===7?run+1:1;prev=s;if(run>melhor)melhor=run;});
+  const esta=iso(segundaDe(new Date())),passada=iso(soma(dataDe(esta),-7));
+  return {melhor,atual:prev&&(prev===esta||prev===passada)?run:0};
+}
+
+function abreAlunos(){if(AL)renderAlunos();carregaAlunos();}
+async function carregaAlunos(){
+  if(PEND.size||gravando)return; // com presença por gravar, não troca os dados
+  if(!AL)$('al-conteudo').innerHTML='<div class="aviso"><p>Carregando os alunos…</p></div>';
+  try{
+    const r=await fetch(API+'?action=alunos&acesso='+encodeURIComponent(COD));
+    let j;try{j=await r.json();}catch(e){throw new Error('Sem conexão com o servidor. Confira a internet e tente de novo.');}
+    if(!j.ok)throw new Error(j.error||'Erro no servidor');
+    if(PEND.size||gravando||!COD)return;
+    AL=j;indexaAl();
+    if(SEC==='alunos'&&!$('al-ed').open)renderAlunos();
+  }catch(e){
+    const m=e.name==='Error'?e.message:'Sem conexão com o servidor. Confira a internet e tente de novo.';
+    if(!AL)$('al-conteudo').innerHTML=`<div class="aviso"><p>${esc(m)}</p></div>`;else status('Não atualizou os alunos','err');
+  }
+}
+function renderAlunos(){
+  if(!AL)return;
+  // refazer a tela não pode tirar o que a pessoa está digitando
+  const f=document.activeElement,dentro=f&&f!==document.body&&$('sec-alunos').contains(f);
+  const qual=dentro?(f.id?'#'+f.id:f.dataset.busca?`[data-busca="${CSS.escape(f.dataset.busca)}"]`:''):'',val=qual?f.value:'';
+  let pos=null;try{pos=qual?f.selectionStart:null;}catch(e){}
+  $('al-abas').innerHTML=ABAS_AL.map(([k,t])=>`<button class="alab" role="tab" data-a="al-aba" data-aba="${k}" aria-selected="${k===alAba}">${t}</button>`).join('');
+  $('al-conteudo').innerHTML={chamada:htmlChamada,lista:htmlLista,aniv:htmlAniv,rank:htmlRank,hall:htmlHall,acomp:htmlAcomp}[alAba]();
+  if(alAba==='lista')renderListaCorpo();
+  if(qual){const n=document.querySelector(qual);if(n){if(n.dataset.busca){n.value=val;sugere(n);}n.focus();try{if(pos!==null)n.setSelectionRange(pos,pos);}catch(e){}}}
+}
+
+// ----- chamada -----
+// As aulas do dia: as da grade em vigor no mês, os aulões do fim de semana e, para nenhuma presença sumir, aula com chamada que saiu da grade.
+function aulasDoDiaAl(data){
+  const k=data.slice(0,7);if(k<AL.grade.recInicio)return [];
+  const gk=gradeAl(k),par=DIAS_AU[(dataDe(data).getDay()+6)%7],out=[],tem=new Set();
+  const poe=a=>{if(tem.has(a.key))return;tem.add(a.key);out.push(a);};
+  if(par)turmasAl(gk).forEach(t=>{if(t[par[0]]!=='')poe({data,hora:t.hora,key:data+'|'+t.hora,gk,turma:t});});
+  (AL.grade.av||[]).forEach(v=>{if(v.data===data)poe({data,hora:v.hora,key:data+'|'+v.hora,gk,turma:null,avulsa:true});});
+  AL.chamadas.forEach(c=>{if(c.data===data&&c.ids.length)poe({data,hora:c.hora,key:data+'|'+c.hora,gk,turma:null,fora:true});});
+  return out.sort((a,b)=>a.hora.localeCompare(b.hora));
+}
+const aulaDe=key=>aulasDoDiaAl(key.split('|')[0]).find(x=>x.key===key);
+// Os alunos fixos da turma (ativos e experimentais) e, depois, quem veio de fora dela.
+function rosterDe(a){
+  const pres=new Set(idsAula(a.key));
+  const base=a.turma?AL.alunos.filter(x=>x[campoT(a.gk)]===a.turma.id&&(x.situacao==='Ativo'||x.situacao==='Experimental')).sort(porNome):[];
+  const extras=[...pres].filter(id=>!base.some(x=>x.id===id)).map(alunoPorId).filter(Boolean).sort(porNome);
+  return {pres,base,extras};
+}
+function contAula(a,r){
+  const n=r.pres.size,daTurma=r.base.filter(x=>r.pres.has(x.id)).length;
+  return `<b>${n}</b> ${n===1?'presente':'presentes'}`+(a.turma&&r.base.length?` · ${daTurma} de ${r.base.length} da turma`:'');
+}
+function boxAula(a,futuro){
+  const r=rosterDe(a);
+  const tag=x=>x.situacao==='Experimental'?'experimental':x.situacao==='Inativo'?'inativo':x.situacao==='Lista de espera'?'lista de espera':a.turma?'outra turma':'';
+  const bt=(x,t)=>`<button class="pres${r.pres.has(x.id)?' on':''}" data-pres="${esc(a.key)}" data-id="${esc(x.id)}" aria-pressed="${r.pres.has(x.id)}"${futuro?' disabled':''}><span class="ck" aria-hidden="true">✓</span><span class="nm">${esc(x.nome)}</span>${t?`<span class="ex">${t}</span>`:''}</button>`;
+  const tit=a.turma?diasTurma(a.turma):a.avulsa?'Aulão do fim de semana':'Aula fora da grade';
+  const lista=r.base.map(x=>bt(x,x.situacao==='Experimental'?'experimental':'')).join('')+r.extras.map(x=>bt(x,tag(x))).join('');
+  return `<section class="chbox" data-chbox="${esc(a.key)}"><div class="chtop"><span class="h">${esc(a.hora)}</span><span class="tn">${esc(tit)}</span>${a.avulsa?'<span class="tagav">avulsa</span>':''}<span class="cont" data-cont="${esc(a.key)}">${contAula(a,r)}</span></div>`+
+    (lista?`<div class="plist">${lista}</div>`:`<p class="sub">${a.turma?'Nenhum aluno cadastrado nesta turma ainda: cadastre em “Alunos” ou adicione abaixo quem veio.':'Sem alunos fixos: adicione abaixo quem veio.'}</p>`)+
+    (futuro?'':`<div class="addal"><input type="search" data-busca="${esc(a.key)}" placeholder="+ Aluno de outra turma ou novo" autocomplete="off" enterkeyhint="search" aria-label="Adicionar aluno à aula das ${esc(a.hora)}"><div class="sug" data-sug="${esc(a.key)}"></div></div>`)+`</section>`;
+}
+function htmlChamada(){
+  const hoje=iso(new Date()),d=alDia,dt=dataDe(d),aulas=aulasDoDiaAl(d),futuro=d>hoje;
+  return `<div class="alnav"><button data-a="al-dia" data-d="-1" aria-label="Dia anterior com aula">‹</button><h3>${DIA_LONGO[dt.getDay()]}, ${dm(dt)}${d===hoje?' <span class="tag">hoje</span>':''}</h3><button data-a="al-dia" data-d="1" aria-label="Próximo dia com aula">›</button></div>`+
+    (d!==hoje?'<div class="alhoje"><button class="mini" data-a="al-hoje">Voltar para hoje</button></div>':'')+
+    (futuro&&aulas.length?'<p class="sub">Esta aula ainda não aconteceu: a chamada abre no dia.</p>':'')+
+    (aulas.length?aulas.map(a=>boxAula(a,futuro)).join(''):'<div class="aviso"><p>Nenhuma aula neste dia.</p></div>')+
+    '<p class="sub pnota">Toque no nome de quem veio: a presença grava sozinha. Cada presença conta um treino no ranking e no hall da fama.</p>';
+}
+// ‹ e › pulam para o dia anterior ou seguinte que tem aula (sem passar do início das aulas).
+function mudaDiaAl(passo){
+  let d=alDia;const min=AL.grade.recInicio+'-01';
+  for(let i=0;i<21;i++){const n=iso(soma(dataDe(d),passo));if(n<min)break;d=n;if(aulasDoDiaAl(d).length)break;}
+  alDia=d;renderAlunos();
+}
+function poeLocal(key,id,on){
+  let c=CH.get(key);
+  if(!c){const [data,hora]=key.split('|');c={data,hora,ids:[]};AL.chamadas.push(c);}
+  if(on&&!c.ids.includes(id))c.ids.push(id);
+  if(!on)c.ids=c.ids.filter(x=>x!==id);
+  indexaAl();
+}
+// A presença muda na hora na tela; a gravação junta os toques de 0,7 s e manda só o que mudou em cada aula.
+function marcaPres(key,id,on){
+  let p=PEND.get(key);if(!p){p={add:new Set(),rem:new Set()};PEND.set(key,p);}
+  if(on){p.add.add(id);p.rem.delete(id);}else{p.rem.add(id);p.add.delete(id);}
+  poeLocal(key,id,on);
+  status('Salvando…');clearTimeout(tPend);tPend=setTimeout(gravaChamada,700);
+}
+function atualizaCont(key){
+  const el=document.querySelector(`[data-cont="${CSS.escape(key)}"]`),a=aulaDe(key);
+  if(el&&a)el.innerHTML=contAula(a,rosterDe(a));
+}
+function refazBox(key){
+  const el=document.querySelector(`[data-chbox="${CSS.escape(key)}"]`),a=aulaDe(key);
+  if(el&&a)el.outerHTML=boxAula(a,a.data>iso(new Date()));
+}
+function tocaPres(b){
+  const key=b.dataset.pres,on=!b.classList.contains('on');
+  marcaPres(key,b.dataset.id,on);
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on)); // muda no lugar: quem veio de fora e foi desmarcado continua na lista até sair da tela
+  atualizaCont(key);
+}
+async function gravaChamada(){
+  clearTimeout(tPend);
+  if(gravando){tPend=setTimeout(gravaChamada,400);return;}
+  if(!PEND.size)return;
+  gravando=true;
+  const lote=[...PEND];PEND.clear();
+  let erro='';
+  for(const [key,p] of lote){
+    const [data,hora]=key.split('|');
+    try{
+      const j=await post({action:'chamada',data,hora,add:[...p.add],rem:[...p.rem]});
+      const antes=idsAula(key).slice().sort().join();
+      let ids=j.ids.slice();
+      const novo=PEND.get(key); // tocado de novo enquanto gravava: continua valendo
+      if(novo){novo.add.forEach(id=>{if(!ids.includes(id))ids.push(id);});ids=ids.filter(id=>!novo.rem.has(id));}
+      AL.chamadas=AL.chamadas.filter(c=>c.data+'|'+c.hora!==key);AL.chamadas.push({data,hora,ids});indexaAl();
+      if(ids.slice().sort().join()!==antes)refazBox(key); // outra pessoa marcou a mesma aula ao mesmo tempo
+    }catch(e){
+      erro=e.message;
+      const novo=PEND.get(key),depois=id=>novo&&(novo.add.has(id)||novo.rem.has(id)); // o que não gravou volta, menos o que foi tocado de novo
+      p.add.forEach(id=>{if(!depois(id))poeLocal(key,id,false);});
+      p.rem.forEach(id=>{if(!depois(id))poeLocal(key,id,true);});
+      refazBox(key);
+    }
+  }
+  gravando=false;
+  if(erro)status('Não salvou a chamada: '+erro,'err');
+  else if(!PEND.size)salvoOk();
+  if(PEND.size)tPend=setTimeout(gravaChamada,300);
+}
+addEventListener('beforeunload',e=>{if(PEND.size||gravando){e.preventDefault();e.returnValue='';}});
+function sugere(inp){
+  const key=inp.dataset.busca,box=document.querySelector(`[data-sug="${CSS.escape(key)}"]`);if(!box)return;
+  const txt=inp.value.replace(/\s+/g,' ').trim(),q=semAcento(txt);
+  if(!q){box.innerHTML='';return;}
+  const pres=new Set(idsAula(key)),gk=gradeAl(key.slice(0,7));
+  const achou=AL.alunos.filter(x=>!pres.has(x.id)&&semAcento(x.nome).includes(q))
+    .sort((a,b)=>(a.situacao==='Inativo')-(b.situacao==='Inativo')||porNome(a,b)).slice(0,6);
+  const exato=AL.alunos.some(x=>semAcento(x.nome)===q);
+  const ja=AL.alunos.filter(x=>pres.has(x.id)&&semAcento(x.nome).includes(q)).map(x=>x.nome).slice(0,3);
+  box.innerHTML=(ja.length?`<span class="sub">Já ${ja.length>1?'estão presentes':'está presente'}: ${esc(juntaE(ja))}</span>`:'')+achou.map(x=>`<button data-a="al-add" data-key="${esc(key)}" data-id="${esc(x.id)}"><b>${esc(x.nome)}</b> <small>${esc(x.situacao==='Ativo'?nomeTurma(turmaDe(x,gk)):x.situacao)}</small></button>`).join('')+
+    (!exato&&q.length>=2?`<button class="nv" data-a="al-rapido" data-key="${esc(key)}" data-nome="${esc(txt)}">+ Cadastrar “${esc(txt)}” como experimental</button>`:'')+
+    (!achou.length&&!ja.length&&(exato||q.length<2)?'<span class="sub">Ninguém com esse nome fora da lista.</span>':'');
+}
+function addAula(key,id){marcaPres(key,id,true);refazBox(key);}
+// Quem veio pela primeira vez (aulão, aula experimental): cadastra só com o nome, como Experimental, e já marca presente.
+async function cadastroRapido(b){
+  const key=b.dataset.key,nome=b.dataset.nome;b.disabled=true;status('Cadastrando…');
+  try{
+    const j=await post({action:'aluno-salvar',aluno:{nome,situacao:'Experimental',inicio:key.slice(0,10)}});
+    AL.alunos.push(j.aluno);AL.alunos.sort(porNome);marcaPres(key,j.aluno.id,true);refazBox(key);
+  }catch(e){status('Não cadastrou: '+e.message,'err');b.disabled=false;}
+}
+
+// ----- lista e cadastro -----
+function htmlLista(){
+  const fut=temGradeNova(),n=s=>AL.alunos.filter(a=>s==='Todos'||a.situacao===s).length;
+  return `<div class="altools"><button class="pri" data-a="al-novo">+ Novo aluno</button><input type="search" id="al-busca" placeholder="Buscar pelo nome" value="${esc(alBusca)}" autocomplete="off" aria-label="Buscar aluno pelo nome"></div>`+
+    `<div class="filtros" role="group" aria-label="Situação">${[...SITUACOES,'Todos'].map(s=>`<button data-a="al-filtro" data-f="${s}" aria-pressed="${s===alFiltro}">${SIT_PLURAL[s]} <small>${n(s)}</small></button>`).join('')}</div>`+
+    (fut?`<label class="field alagrupa">Turmas<select id="al-agrupa"><option value="atual"${alAgrupa==='atual'?' selected':''}>Da grade atual</option><option value="nova"${alAgrupa==='nova'?' selected':''}>De ${nomeMesMin(AL.grade.inicio2)} em diante (após a ampliação)</option></select></label>`:'')+
+    '<div id="al-lista"></div>';
+}
+function renderListaCorpo(){
+  const el=$('al-lista');if(!el)return;
+  const fut=temGradeNova(),gk=fut&&alAgrupa==='nova'?'g2':gkHoje(),ts=ordemTurmas(turmasAl(gk)),q=semAcento(alBusca),hoje=iso(new Date()),k=mk(new Date());
+  const lista=AL.alunos.filter(a=>(alFiltro==='Todos'||a.situacao===alFiltro)&&(!q||semAcento(a.nome).includes(q)));
+  const vazias=alFiltro==='Ativo'&&!q; // turma sem ninguém também aparece, para ver onde falta gente
+  const linha=a=>{
+    const p=presDe(a.id),ult=p[p.length-1],noMes=p.filter(d=>d.startsWith(k)).length;
+    const info=p.length?[plural(p.length,'treino','treinos'),noMes+' em '+nomeMesMin(k),'último '+relDia(diasEntre(ult,hoje))]:['nenhum treino ainda'];
+    if(alFiltro==='Todos'&&a.situacao!=='Ativo')info.unshift(a.situacao);
+    const nova=fut&&gk==='g1'&&a.situacao!=='Inativo'?(turmaDe(a,'g2')?`<span class="inf">Após a ampliação: ${esc(nomeTurma(turmaDe(a,'g2')))}</span>`:'<span class="av">Falta a turma após a ampliação</span>'):'';
+    const niver=a.nascimento&&a.nascimento.slice(5)===hoje.slice(5)?' 🎂':'';
+    return `<button class="alrow" data-a="al-abre" data-id="${esc(a.id)}"><span class="nm">${esc(a.nome)}${niver}</span><span class="inf">${esc(info.join(' · '))}</span>${nova}</button>`;
+  };
+  const grupos=ts.map(t=>[t,lista.filter(a=>a[campoT(gk)]===t.id)]).filter(([,l])=>l.length||vazias);
+  const sem=lista.filter(a=>!ts.some(t=>t.id===a[campoT(gk)]));
+  const cab=(tit,l,t)=>`<h4>${esc(tit)} <small>${plural(l.length,'aluno','alunos')}${t&&alFiltro==='Ativo'?` · a grade prevê ${vagasDe(t)}`:''}</small></h4>`;
+  el.innerHTML=(grupos.map(([t,l])=>`<div class="grp">${cab(nomeTurma(t),l,t)}${l.map(linha).join('')||'<p class="sub">Ninguém nesta turma ainda.</p>'}</div>`).join('')+
+    (sem.length?`<div class="grp">${cab('Sem turma',sem)}${sem.map(linha).join('')}</div>`:''))||
+    `<div class="aviso"><p>${AL.alunos.length?'Ninguém encontrado.':'Nenhum aluno cadastrado ainda. Toque em “+ Novo aluno” para começar.'}</p></div>`;
+}
+function statsAluno(a){
+  const p=presDe(a.id),k=mk(new Date());
+  if(!p.length)return '<span class="sub">Nenhum treino marcado ainda.</span>';
+  const s=sequencias(p);
+  return [[p.length,'treinos no total'],[p.filter(d=>d.startsWith(k)).length,'em '+nomeMesMin(k)],[dm(dataDe(p[p.length-1])),'último treino'],[s.melhor,'semanas seguidas (recorde)']]
+    .map(([v,r])=>`<span><b>${v}</b><small>${r}</small></span>`).join('');
+}
+function abreAluno(a){
+  const novo=!a;
+  ALE=novo?{id:'',nome:'',nascimento:'',telefone:'',situacao:'Ativo',inicio:iso(new Date()),turma1:'',turma2:'',obs:''}:Object.assign({},a);
+  const fut=temGradeNova(),gk=gkHoje();
+  const ocup=(t,g)=>AL.alunos.filter(x=>x[campoT(g)]===t.id&&x.situacao==='Ativo').length+' de '+vagasDe(t);
+  const sel=(g,rot)=>{const c=campoT(g),ts=ordemTurmas(turmasAl(g)),saiu=ALE[c]&&!ts.some(t=>t.id===ALE[c]);
+    return `<label class="field full">${rot}<select id="ale-${c}"><option value=""${saiu?'':' selected'}>${saiu?'A turma dele saiu da grade: escolha outra':'Sem turma'}</option>${ts.map(t=>`<option value="${esc(t.id)}"${t.id===ALE[c]?' selected':''}>${esc(nomeTurma(t))} (${ocup(t,g)})</option>`).join('')}</select></label>`;};
+  $('ale-corpo').innerHTML=
+    `<label class="field full">Nome<input id="ale-nome" maxlength="80" autocomplete="off" value="${esc(ALE.nome)}"></label>`+
+    `<label class="field">Situação<select id="ale-situacao">${SITUACOES.map(s=>`<option${s===ALE.situacao?' selected':''}>${s}</option>`).join('')}</select></label>`+
+    `<label class="field">Início no box<input id="ale-inicio" type="date" value="${esc(ALE.inicio)}"></label>`+
+    `<label class="field">Data de nascimento<input id="ale-nascimento" type="date" value="${esc(ALE.nascimento)}" max="${iso(new Date())}"></label>`+
+    `<label class="field">Telefone (WhatsApp)<input id="ale-telefone" type="tel" inputmode="tel" maxlength="30" value="${esc(ALE.telefone)}" placeholder="(32) 99999-9999"></label>`+
+    sel(gk,fut?'Turma (grade atual)':'Turma')+
+    (fut?sel('g2',`Turma de ${nomeMesMin(AL.grade.inicio2)} em diante (após a ampliação)`):'')+
+    `<label class="field full">Observações<textarea id="ale-obs" rows="3" maxlength="500">${esc(ALE.obs)}</textarea></label>`+
+    (novo?'':`<div class="full alstats">${statsAluno(ALE)}</div>`);
+  $('ale-tit').textContent=novo?'Novo aluno':ALE.nome;
+  $('ale-sub').textContent=!novo&&ALE.atualizado?`Atualizado por ${ALE.autor||'?'} em ${ALE.atualizado}`:'';
+  $('ale-acts').innerHTML=`<button class="pri" data-a="al-salvar">Salvar</button><button data-a="al-fechar">Fechar</button><span class="msg" id="ale-msg" role="status"></span>`+
+    (!novo&&D.eu.papel==='dona'?'<button data-a="al-excluir">Excluir</button>':'');
+  alInicial=formAluno();alArmado=false;
+  $('al-ed').showModal();
+  if(novo)$('ale-nome').focus();
+}
+function formAluno(){
+  const o=Object.assign({},ALE);
+  ['nome','situacao','inicio','nascimento','telefone','turma1','turma2','obs'].forEach(k=>{const e=$('ale-'+k);if(e)o[k]=e.value.trim();});
+  return JSON.stringify(o);
+}
+const msgAl=(t,ok)=>{const e=$('ale-msg');if(e){e.textContent=t;e.className='msg'+(ok?' ok':'');}};
+function fechaAluno(){
+  if(!$('al-ed').open)return;
+  if(formAluno()!==alInicial&&!alArmado){
+    alArmado=true;const b=document.querySelector('#ale-acts [data-a=al-fechar]');
+    if(b){b.classList.add('arm');b.textContent='Descartar alterações';}
+    msgAl('Há alterações sem salvar.');return;
+  }
+  ALE=null;$('al-ed').close();
+}
+function desarmaAl(){
+  if(!alArmado)return;alArmado=false;msgAl('');
+  const b=document.querySelector('#ale-acts [data-a=al-fechar]');if(b){b.classList.remove('arm');b.textContent='Fechar';}
+}
+$('al-ed').addEventListener('cancel',e=>{e.preventDefault();fechaAluno();});
+async function salvaAluno(btn){
+  const o=JSON.parse(formAluno());
+  if(!o.nome){msgAl('Informe o nome do aluno.');$('ale-nome').focus();return;}
+  if(!o.id&&!btn.classList.contains('arm')&&AL.alunos.some(x=>semAcento(x.nome)===semAcento(o.nome))){
+    btn.classList.add('arm');btn.textContent='Salvar mesmo assim';msgAl('Já existe um aluno com esse nome.');return;
+  }
+  btn.disabled=true;btn.textContent='Salvando…';status('Salvando…');
+  try{
+    const j=await post({action:'aluno-salvar',aluno:{id:o.id,nome:o.nome,situacao:o.situacao,inicio:o.inicio,nascimento:o.nascimento,telefone:o.telefone,turma1:o.turma1,turma2:o.turma2,obs:o.obs}});
+    const i=AL.alunos.findIndex(x=>x.id===j.aluno.id);if(i>=0)AL.alunos[i]=j.aluno;else AL.alunos.push(j.aluno);
+    AL.alunos.sort(porNome);ALE=null;$('al-ed').close();renderAlunos();salvoOk();
+  }catch(e){msgAl('Não salvou: '+e.message);status('Erro ao salvar','err');btn.disabled=false;btn.textContent='Salvar';btn.classList.remove('arm');}
+}
+async function excluiAluno(){
+  const id=ALE.id;status('Excluindo…');
+  try{await post({action:'aluno-excluir',id});AL.alunos=AL.alunos.filter(x=>x.id!==id);ALE=null;$('al-ed').close();renderAlunos();salvoOk();}
+  catch(e){msgAl('Não excluiu: '+e.message);status('Erro ao excluir','err');}
+}
+
+// ----- aniversários -----
+const anivNoAno=(a,y)=>{let md=a.nascimento.slice(5);if(md==='02-29'&&!(y%4===0&&(y%100!==0||y%400===0)))md='02-28';return y+'-'+md;};
+const btNome=a=>`<button class="lk" data-a="al-abre" data-id="${esc(a.id)}">`;
+function htmlAniv(){
+  const hj=iso(new Date()),y=+hj.slice(0,4),k=alMesAniv||hj.slice(0,7),ky=+k.slice(0,4),km=k.slice(5);
+  const com=AL.alunos.filter(a=>a.situacao!=='Inativo'&&RE_DATA_AL.test(a.nascimento));
+  const idade=(a,d)=>+d.slice(0,4)-+a.nascimento.slice(0,4);
+  const msg=a=>`Feliz aniversário, ${primeiroNome(a.nome)}! 🎉 A equipe Lanziere Lelis te deseja um novo ciclo cheio de saúde, treinos e conquistas. 💛`;
+  const hoje=com.filter(a=>anivNoAno(a,y)===hj);
+  const prox=com.map(a=>{let d=anivNoAno(a,y);if(d<=hj)d=anivNoAno(a,y+1);return [a,d];}).filter(([,d])=>diasEntre(hj,d)<=7).sort((a,b)=>a[1].localeCompare(b[1])||porNome(a[0],b[0]));
+  const doMes=com.filter(a=>a.nascimento.slice(5,7)===km).map(a=>[a,anivNoAno(a,ky)]).sort((a,b)=>a[1].localeCompare(b[1])||porNome(a[0],b[0]));
+  const sem=AL.alunos.filter(a=>a.situacao!=='Inativo'&&!a.nascimento).sort(porNome);
+  const linha=([a,d])=>`<div class="rk${d<hj?' passou':''}"><span class="pos">${dm(dataDe(d))}</span>${btNome(a)}<span class="nm">${esc(a.nome)}<small>${DIA_LONGO[dataDe(d).getDay()]} · ${d<hj?'fez':d===hj?'faz hoje':'faz'} ${idade(a,d)} anos</small></span></button></div>`;
+  return (hoje.length?hoje.map(a=>`<div class="festa"><span class="m" aria-hidden="true">🎂</span><div><b>${esc(a.nome)}</b><br><span>Faz ${idade(a,hj)} anos hoje</span></div>${linkZap(a,msg(a),'Mandar parabéns')}</div>`).join(''):'')+
+    `<div class="alsec"><h3>Próximos 7 dias</h3>${prox.length?prox.map(linha).join(''):'<p class="sub">Nenhum aniversário nos próximos 7 dias.</p>'}</div>`+
+    `<div class="alsec"><div class="alnav" style="margin-top:0"><button data-a="al-mesaniv" data-d="-1" aria-label="Mês anterior">‹</button><h3>${nomeMes(k)}</h3><button data-a="al-mesaniv" data-d="1" aria-label="Próximo mês">›</button></div>`+
+    `${doMes.length?doMes.map(linha).join(''):'<p class="sub">Ninguém faz aniversário neste mês.</p>'}</div>`+
+    (sem.length?`<div class="alsec"><h3>Sem data de nascimento</h3><p class="sub">Toque no nome para completar o cadastro.</p><div class="nomes">${sem.map(a=>`<button data-a="al-abre" data-id="${esc(a.id)}">${esc(a.nome)}</button>`).join('')}</div></div>`:'');
+}
+
+// ----- ranking -----
+function mesesAl(){const out=[];let k=mk(new Date());while(k>=AL.grade.recInicio&&out.length<60){out.push(k);k=addMes(k,-1);}return out;}
+// Posição com empate: quem tem o mesmo número de treinos fica na mesma posição (1, 1, 3...).
+function comPosicao(l){let pos=0,ant=null;return l.map(([a,n],i)=>{if(n!==ant){pos=i+1;ant=n;}return [a,n,pos];});}
+const medalha=p=>p<=3?['🥇','🥈','🥉'][p-1]:p+'º';
+function htmlRank(){
+  const ms=mesesAl();if(!alMeses)alMeses=new Set(ms.slice(0,1));
+  const todos=!alMeses.size,gk=gkHoje(),ts=ordemTurmas(turmasAl(gk)),conta=new Map();
+  if(alTurmaRk&&!ts.some(t=>t.id===alTurmaRk))alTurmaRk='';
+  AL.chamadas.forEach(c=>{if(!todos&&!alMeses.has(c.data.slice(0,7)))return;c.ids.forEach(id=>conta.set(id,(conta.get(id)||0)+1));});
+  const l=[...conta].map(([id,n])=>[alunoPorId(id),n]).filter(([a])=>a&&(!alTurmaRk||a[campoT(gk)]===alTurmaRk)).sort((x,y)=>y[1]-x[1]||porNome(x[0],y[0]));
+  const max=l.length?l[0][1]:1,total=l.reduce((s,[,n])=>s+n,0);
+  const per=todos?'Desde o início':juntaE([...alMeses].sort().map(nomeMesCurto));
+  return `<div class="alsec"><h3>Ranking de check-ins</h3><p class="sub">Toque nos meses para escolher (dá para marcar vários).</p>`+
+    `<div class="filtros" role="group" aria-label="Meses">${ms.map(k=>`<button data-a="al-mes" data-k="${k}" aria-pressed="${alMeses.has(k)}">${nomeMesCurto(k)}</button>`).join('')}<button data-a="al-mes" data-k="" aria-pressed="${todos}">Todos</button></div>`+
+    `<label class="field alagrupa">Turma<select id="al-rk-turma"><option value="">Todas as turmas</option>${ts.map(t=>`<option value="${esc(t.id)}"${t.id===alTurmaRk?' selected':''}>${esc(nomeTurma(t))}</option>`).join('')}</select></label>`+
+    `<p class="sub">${esc(per)} · ${plural(total,'check-in','check-ins')}</p>`+
+    (l.length?comPosicao(l).map(([a,n,p])=>`<div class="rk"><span class="pos">${medalha(p)}</span>${btNome(a)}<span class="nm">${esc(a.nome)}<small>${esc(a.situacao==='Ativo'?nomeTurma(turmaDe(a,gk)):a.situacao)}</small><span class="bar" style="width:${Math.max(4,Math.round(n/max*100))}%"></span></span></button><span class="n">${n}</span></div>`).join('')
+      :'<p class="sub">Nenhum check-in neste período.</p>')+'</div>';
+}
+
+// ----- hall da fama -----
+function htmlHall(){
+  const tot=[...PRES].map(([id,p])=>[alunoPorId(id),p]).filter(([a])=>a).sort((x,y)=>y[1].length-x[1].length||porNome(x[0],y[0]));
+  if(!tot.length)return '<div class="aviso"><p>O hall da fama aparece quando a chamada começar a ser feita.</p></div>';
+  const top=comPosicao(tot.map(([a,p])=>[a,p.length])).slice(0,10);
+  const pod=[1,0,2].map(i=>top[i]?`<div class="p${i+1}"><span class="m">${medalha(top[i][2])}</span><b>${esc(top[i][0].nome)}</b><span>${plural(top[i][1],'treino','treinos')}</span></div>`:'<div class="vz"></div>').join('');
+  const seq=tot.map(([a,p])=>[a,sequencias(p)]).filter(([,s])=>s.melhor>=2).sort((x,y)=>y[1].melhor-x[1].melhor||y[1].atual-x[1].atual||porNome(x[0],y[0])).slice(0,5);
+  const lim=iso(soma(new Date(),-30)),marcos=[];
+  tot.forEach(([a,p])=>MARCOS.forEach(m=>{if(p.length>=m&&p[m-1]>=lim)marcos.push([a,m,p[m-1]]);}));
+  marcos.sort((x,y)=>y[2].localeCompare(x[2])||y[1]-x[1]);
+  const quase=tot.map(([a,p])=>{const m=MARCOS.find(x=>x>p.length);return [a,m,m?m-p.length:0];}).filter(([a,m,f])=>m&&f<=3&&a.situacao!=='Inativo').sort((x,y)=>x[2]-y[2]||porNome(x[0],y[0]));
+  return `<div class="alsec"><h3>Mais treinos desde o início</h3><p class="sub">Cada presença na chamada conta um treino.</p><div class="podio">${pod}</div>`+
+      top.slice(3).map(([a,n,p])=>`<div class="rk"><span class="pos">${medalha(p)}</span>${btNome(a)}<span class="nm">${esc(a.nome)}</span></button><span class="n">${n}</span></div>`).join('')+'</div>'+
+    `<div class="alsec"><h3>Semanas seguidas treinando</h3><p class="sub">Recorde de semanas seguidas com pelo menos um treino.</p>`+
+      (seq.length?seq.map(([a,s],i)=>`<div class="rk"><span class="pos">${i+1}º</span>${btNome(a)}<span class="nm">${esc(a.nome)}${s.atual?`<small>sequência atual: ${plural(s.atual,'semana','semanas')}</small>`:''}</span></button><span class="n">${plural(s.melhor,'semana','semanas')}</span></div>`).join(''):'<p class="sub">Ainda ninguém com 2 semanas seguidas.</p>')+'</div>'+
+    `<div class="alsec"><h3>Marcos dos últimos 30 dias</h3><p class="sub">Bons para comemorar no Instagram: ${MARCOS.slice(0,5).join(', ')}… treinos.</p>`+
+      (marcos.length?marcos.map(([a,m,d])=>`<div class="rk"><span class="pos">🏅</span>${btNome(a)}<span class="nm">${esc(a.nome)}<small>chegou a ${m} treinos em ${dm(dataDe(d))}</small></span></button></div>`).join(''):'<p class="sub">Nenhum marco nos últimos 30 dias.</p>')+'</div>'+
+    (quase.length?`<div class="alsec"><h3>Quase lá</h3>${quase.map(([a,m,f])=>`<div class="rk"><span class="pos">${f}</span>${btNome(a)}<span class="nm">${esc(a.nome)}<small>${f===1?'falta 1 treino':'faltam '+f+' treinos'} para chegar a ${m}</small></span></button></div>`).join('')}</div>`:'');
+}
+
+// ----- acompanhamento -----
+function htmlAcomp(){
+  const hj=iso(new Date()),k=mk(new Date()),ms=mesesAl();
+  if(!alMesTurma||!ms.includes(alMesTurma))alMesTurma=ms[0]||k;
+  // quem está sumido: ativo sem treino há mais de N dias (ou que nunca treinou, contando do início no box)
+  const sumidos=AL.alunos.filter(a=>a.situacao==='Ativo').map(a=>{const p=presDe(a.id),ult=p[p.length-1],ref=ult||a.inicio;return [a,ult,ref?diasEntre(ref,hj):Infinity];})
+    .filter(([,,d])=>d>alSumido).sort((x,y)=>y[2]-x[2]||porNome(x[0],y[0]));
+  const msgVolta=a=>`Oi, ${primeiroNome(a.nome)}! Sentimos sua falta no box 💛 Bora voltar a treinar esta semana?`;
+  // presença por turma no mês escolhido: só aulas até hoje; média e ocupação contam só as aulas com chamada feita
+  const km=alMesTurma,gk=gradeAl(km),[y,m]=km.split('-').map(Number);
+  const linhaT=(rot,datas,membros,vagas)=>{let feitas=0,tot=0;datas.forEach(key=>{const n=idsAula(key).length;if(n){feitas++;tot+=n;}});
+    const media=feitas?tot/feitas:0;
+    return `<div class="rk"><span class="nm">${rot}<small>${membros?membros+' · ':''}chamada em ${feitas} de ${plural(datas.length,'aula','aulas')}</small></span>`+
+      `<span class="n">${feitas?media.toFixed(1).replace('.',','):'—'}<small>${feitas?'por aula':'sem chamada'}${feitas&&vagas?' · '+Math.round(media/vagas*100)+'%':''}</small></span></div>`;};
+  const linhasT=ordemTurmas(turmasAl(gk)).map(t=>{const datas=[];
+    for(let d=new Date(y,m-1,1);d.getMonth()===m-1;d=soma(d,1)){const par=DIAS_AU[(d.getDay()+6)%7],di=iso(d);if(di>hj)break;if(par&&t[par[0]]!=='')datas.push(di+'|'+t.hora);}
+    const membros=AL.alunos.filter(a=>a[campoT(gk)]===t.id&&a.situacao==='Ativo').length;
+    return linhaT(esc(nomeTurma(t)),datas,`${plural(membros,'aluno','alunos')} de ${vagasDe(t)} vagas`,vagasDe(t));}).join('');
+  const avs=(AL.grade.av||[]).filter(v=>v.data.startsWith(km)&&v.data<=hj).map(v=>v.data+'|'+v.hora);
+  const exp=AL.alunos.filter(a=>a.situacao==='Experimental').sort(porNome);
+  const msgExp=a=>`Oi, ${primeiroNome(a.nome)}! Que bom ter você treinando com a gente 💛 Quer garantir sua vaga numa turma fixa?`;
+  const espera=AL.alunos.filter(a=>a.situacao==='Lista de espera').sort((x,y)=>(x.inicio||'9').localeCompare(y.inicio||'9')||porNome(x,y));
+  const gkH=gkHoje(),novos=AL.alunos.filter(a=>(a.situacao==='Ativo'||a.situacao==='Experimental')&&a.inicio&&a.inicio.startsWith(k)).sort(porNome);
+  const ativos=AL.alunos.filter(a=>a.situacao==='Ativo');
+  const falta=[['sem turma',ativos.filter(a=>!turmaDe(a,gkH))],['sem telefone',ativos.filter(a=>!a.telefone)],['sem data de nascimento',ativos.filter(a=>!a.nascimento)]].filter(([,l])=>l.length);
+  const chips=l=>`<div class="nomes">${l.map(a=>`<button data-a="al-abre" data-id="${esc(a.id)}">${esc(a.nome)}</button>`).join('')}</div>`;
+  return `<div class="alsec"><h3>Sem treinar</h3><label class="field alagrupa">Ativos sem treino há mais de<select id="al-sumido">${[7,14,21,30].map(n=>`<option value="${n}"${n===alSumido?' selected':''}>${n} dias</option>`).join('')}</select></label>`+
+      (sumidos.length?sumidos.map(([a,ult,d])=>`<div class="rk"><span class="pos">${d===Infinity?'—':d+'d'}</span>${btNome(a)}<span class="nm">${esc(a.nome)}<small>${ult?'último treino em '+dm(dataDe(ult)):'nenhum treino marcado'} · ${esc(nomeTurma(turmaDe(a,gkH)))}</small></span></button>${linkZap(a,msgVolta(a),'Chamar')}</div>`).join('')
+        :`<p class="sub">Todos os ativos treinaram nos últimos ${alSumido} dias.</p>`)+'</div>'+
+    `<div class="alsec"><h3>Presença por turma</h3><label class="field alagrupa">Mês<select id="al-mes-turma">${ms.map(x=>`<option value="${x}"${x===km?' selected':''}>${nomeMes(x)}</option>`).join('')}</select></label>`+
+      `<div class="rks">${linhasT}${avs.length?linhaT('Aulões do fim de semana',avs,'',0):''}</div>`+
+      `<p class="sub">À direita, a média de presentes nas aulas com chamada feita (até hoje) e a ocupação (média ÷ vagas da grade).</p></div>`+
+    `<div class="alsec"><h3>Experimentais</h3><p class="sub">Quem veio conhecer: bom para converter em aluno de turma.</p>`+
+      (exp.length?exp.map(a=>{const p=presDe(a.id);return `<div class="rk"><span class="pos">${p.length}×</span>${btNome(a)}<span class="nm">${esc(a.nome)}<small>${p.length?'veio em '+p.map(d=>dm(dataDe(d))).slice(-4).join(', '):'nenhuma presença marcada'}</small></span></button>${linkZap(a,msgExp(a),'WhatsApp')}</div>`;}).join(''):'<p class="sub">Nenhum aluno experimental.</p>')+'</div>'+
+    `<div class="alsec"><h3>Lista de espera</h3>`+
+      (espera.length?espera.map((a,i)=>`<div class="rk"><span class="pos">${i+1}º</span>${btNome(a)}<span class="nm">${esc(a.nome)}<small>quer: ${esc(turmaDe(a,gkH)?nomeTurma(turmaDe(a,gkH)):turmaDe(a,'g2')?nomeTurma(turmaDe(a,'g2'))+' (após a ampliação)':'turma não escolhida')}${a.inicio?' · desde '+dm(dataDe(a.inicio)):''}</small></span></button></div>`).join(''):'<p class="sub">Ninguém na lista de espera.</p>')+'</div>'+
+    `<div class="alsec"><h3>Novos em ${nomeMesMin(k)}</h3>${novos.length?chips(novos):'<p class="sub">Ninguém começou neste mês ainda.</p>'}</div>`+
+    (falta.length?`<div class="alsec"><h3>Cadastro incompleto</h3>${falta.map(([r,l])=>`<p class="sub"><b>${plural(l.length,'ativo','ativos')} ${r}</b></p>${chips(l)}`).join('')}</div>`:'');
+}
+
+// ----- eventos dos alunos -----
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-pres]');
+  if(p){if(!p.disabled&&AL)tocaPres(p);return;}
+  const b=e.target.closest('[data-a^="al-"]');if(!b||!AL)return;
+  const a=b.dataset.a;
+  if(a==='al-aba'){alAba=b.dataset.aba;renderAlunos();}
+  else if(a==='al-dia')mudaDiaAl(+b.dataset.d);
+  else if(a==='al-hoje'){alDia=iso(new Date());renderAlunos();}
+  else if(a==='al-add')addAula(b.dataset.key,b.dataset.id);
+  else if(a==='al-rapido')cadastroRapido(b);
+  else if(a==='al-novo')abreAluno(null);
+  else if(a==='al-abre'){const x=alunoPorId(b.dataset.id);if(x)abreAluno(x);}
+  else if(a==='al-filtro'){alFiltro=b.dataset.f;renderAlunos();}
+  else if(a==='al-mes'){const k=b.dataset.k;if(!k)alMeses=new Set();else if(alMeses.has(k))alMeses.delete(k);else alMeses.add(k);renderAlunos();}
+  else if(a==='al-mesaniv'){alMesAniv=addMes(alMesAniv||mk(new Date()),+b.dataset.d);renderAlunos();}
+  else if(a==='al-salvar')salvaAluno(b);
+  else if(a==='al-fechar')fechaAluno();
+  else if(a==='al-excluir')confirma2(b,'Confirmar exclusão',excluiAluno);
+});
+document.addEventListener('input',e=>{
+  const t=e.target;if(!AL||!t.closest)return;
+  if(t.dataset.busca)sugere(t);
+  else if(t.id==='al-busca'){alBusca=t.value;renderListaCorpo();}
+  if(t.closest('#al-ed'))desarmaAl();
+});
+document.addEventListener('change',e=>{
+  const t=e.target;if(!AL)return;
+  if(t.id==='al-agrupa'){alAgrupa=t.value;renderListaCorpo();}
+  else if(t.id==='al-rk-turma'){alTurmaRk=t.value;renderAlunos();}
+  else if(t.id==='al-sumido'){alSumido=+t.value;renderAlunos();}
+  else if(t.id==='al-mes-turma'){alMesTurma=t.value;renderAlunos();}
+  else if(t.closest&&t.closest('#al-ed'))desarmaAl();
+});
+// Enter na busca da chamada escolhe a primeira sugestão
+document.addEventListener('keydown',e=>{
+  const t=e.target;if(e.key!=='Enter'||!t.dataset||!t.dataset.busca)return;
+  e.preventDefault();const s=document.querySelector(`[data-sug="${CSS.escape(t.dataset.busca)}"] button`);if(s)s.click();
+});
+
 // ---------- eventos ----------
 document.addEventListener('click',e=>{
   if(e.target.closest('.aq')||e.target.closest('summary.cab'))return; // expandir o treino ou o aquecimento não abre a edição
@@ -807,7 +1362,7 @@ document.addEventListener('change',e=>{
 // ao voltar para o app, traz o que outra pessoa alterou (e os cards, se a dona mudou)
 let ultima=Date.now();
 document.addEventListener('visibilitychange',async()=>{
-  if(document.visibilityState!=='visible'||!COD||$('ed').open||Date.now()-ultima<60000)return;
+  if(document.visibilityState!=='visible'||!COD||$('ed').open||$('al-ed').open||Date.now()-ultima<60000)return;
   try{
     const j=await buscaDados(COD);
     if(j.ok){D=j;ultima=Date.now();abrePainel();}
@@ -866,6 +1421,7 @@ function sair(){
   $('e-cod').value='';['doc','regras','fin-fora'].forEach(i=>$(i).removeAttribute('href'));
   $('semanas').innerHTML='';$('c-lista').innerHTML='';$('eu').textContent='';$('sec-inicio').innerHTML=''; // nada fica escondido na página depois de sair
   AU=null;$('au-conteudo').innerHTML='';fechaFin();
+  AL=null;PEND.clear();clearTimeout(tPend);ALE=null;if($('al-ed').open)$('al-ed').close();$('al-conteudo').innerHTML='';$('al-abas').innerHTML='';
   SEC='';empilhou=false;
   mostraEntrada();
 }
